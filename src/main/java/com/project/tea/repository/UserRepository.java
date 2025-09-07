@@ -8,15 +8,15 @@ import java.util.Optional;
 
 /**
  * UserRepository
- * - UserEntity 관련 DB 접근 담당
+ * - 로그인/회원가입에서 이메일로 사용자 조회 + 중복 체크 제공
+ * - 같은 파일이 2개 있으면 부팅 때 충돌 → 반드시 이 파일 하나만 유지
  */
 @Repository
 public interface UserRepository extends JpaRepository<UserEntity, Long> {
 
-    /**
-     * 이메일로 유저 조회
-     * @param email 로그인한 유저 이메일
-     * @return Optional<UserEntity>
-     */
+    /** 로그인 때 이메일로 조회 */
     Optional<UserEntity> findByEmail(String email);
+
+    /** 회원가입 중복 체크 */
+    boolean existsByEmail(String email);
 }

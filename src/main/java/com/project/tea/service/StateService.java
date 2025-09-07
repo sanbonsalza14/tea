@@ -20,9 +20,6 @@ public class StateService {
     private final StateRepository stateRepository;
     private final ResultService resultService;
 
-    /**
-     * 선택된 State에 맞는 추천 티 조회
-     */
     public ResultDto recommendByState(Long stateId) {
         StateEntity state = stateRepository.findById(stateId)
                 .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 State ID: " + stateId));
@@ -31,9 +28,8 @@ public class StateService {
                 .map(TeaDto::fromEntity)
                 .collect(Collectors.toList());
 
-        // 해당 메시지 가져오기
         String message = resultService.getStateMessage(stateId);
-
-        return resultService.toResultDto(message, teas, stateId);
+        // 👇 공식 4-인자 메서드에 맞춰 호출
+        return resultService.toResultDto(message, teas, stateId, "state");
     }
 }

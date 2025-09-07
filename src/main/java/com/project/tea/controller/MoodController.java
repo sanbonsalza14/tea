@@ -1,3 +1,4 @@
+// MoodController.java
 package com.project.tea.controller;
 
 import com.project.tea.dto.ResultDto;
@@ -18,50 +19,35 @@ public class MoodController {
     private final MoodService moodService;
     private final UserDataService userDataService;
 
-    // 체크리스트 폼 페이지
     @GetMapping("/checklist")
-    public String showMoodChecklist() {
-        return "moodCheck"; // moodCheck.html
-    }
+    public String showMoodChecklist() { return "tea/moodCheck"; } // ★
 
-    // 체크리스트 제출 처리
     @PostMapping("/submit")
-    public String submitMoodChecklist(
-            @RequestParam Map<Long, Integer> checkedIds, // 체크된 Mood 점수 맵
-            @RequestParam Long userId,                   // 로그인 유저 ID
-            RedirectAttributes redirectAttributes) {
-
+    public String submitMoodChecklist(@RequestParam Map<Long,Integer> checkedIds,
+                                      @RequestParam Long userId,
+                                      RedirectAttributes ra) {
         try {
-            // 체크 개수 검증 (5개 선택 필수)
-            if (checkedIds == null || checkedIds.size() != 5) {
+            if (checkedIds == null || checkedIds.size() != 5)
                 throw new IllegalArgumentException("체크리스트는 반드시 5개 선택해야 합니다.");
-            }
 
-            // Mood 분석 → 추천 티 + 메시지
             ResultDto resultDto = moodService.analyzeMood(checkedIds);
 
-            // UserData에 저장 (마이페이지용)
             userDataService.saveUserData(
                     userId,
-                    resultDto.getTeas().get(0).getId(), // 선택 티 (임시 첫 번째)
+                    resultDto.getTeas().get(0).getId(),
                     resultDto.getResultId(),
                     null,
                     null
             );
 
-            // Flash Attribute로 결과 전달
-            redirectAttributes.addFlashAttribute("result", resultDto);
+            ra.addFlashAttribute("result", resultDto);
             return "redirect:/mood/result";
-
         } catch (IllegalArgumentException e) {
-            redirectAttributes.addFlashAttribute("error", e.getMessage());
+            ra.addFlashAttribute("error", e.getMessage());
             return "redirect:/mood/checklist";
         }
     }
 
-    // 결과 페이지
     @GetMapping("/result")
-    public String showMoodResult() {
-        return "result"; // result.html
-    }
+    public String showMoodResult() { return "tea/result"; } // ★
 }

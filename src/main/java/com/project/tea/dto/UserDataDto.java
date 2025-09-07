@@ -6,6 +6,10 @@ import lombok.Data;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+/**
+ * 마이페이지 저장용 UserData DTO
+ * - 연관은 id 참조만 세워 영속성 컨텍스트에서 실제 엔티티로 대체
+ */
 @Data
 public class UserDataDto {
     private Long id;
@@ -19,58 +23,48 @@ public class UserDataDto {
     private String memo;
     private LocalDateTime updateDate;
 
-    // Entity → DTO 변환
     public static UserDataDto fromEntity(UserDataEntity e) {
         if (e == null) return null;
-
         UserDataDto dto = new UserDataDto();
         dto.setId(e.getId());
         dto.setDate(e.getDate());
         dto.setMemo(e.getMemo());
         dto.setUpdateDate(e.getUpdateDate());
-
-        if (e.getUser() != null) {
-            dto.setUserId(e.getUser().getId());
-        }
-
-        if (e.getTea() != null) dto.setTeaId(e.getTea().getId());
-        if (e.getMood() != null) dto.setMoodId(e.getMood().getId());
+        if (e.getUser()  != null) dto.setUserId(e.getUser().getId());
+        if (e.getTea()   != null) dto.setTeaId(e.getTea().getId());
+        if (e.getMood()  != null) dto.setMoodId(e.getMood().getId());
         if (e.getState() != null) dto.setStateId(e.getState().getId());
-
         return dto;
     }
 
-    // DTO → Entity 변환
+    /** 연관은 PK만 세워 참조한다. (실제 로딩/검증은 서비스 계층) */
     public UserDataEntity toEntity() {
         UserDataEntity e = new UserDataEntity();
+        if (this.id != null) e.setId(this.id);
         e.setDate(this.date);
         e.setMemo(this.memo);
         e.setUpdateDate(this.updateDate);
 
         if (this.userId != null) {
-            UserEntity user = new UserEntity();
-            user.setId(this.userId);
-            e.setUser(user);
+            UserEntity u = new UserEntity();
+            u.setId(this.userId);
+            e.setUser(u);
         }
-
         if (this.teaId != null) {
-            TeaEntity tea = new TeaEntity();
-            tea.setId(this.teaId);
-            e.setTea(tea);
+            TeaEntity t = new TeaEntity();
+            t.setId(this.teaId);
+            e.setTea(t);
         }
-
         if (this.moodId != null) {
-            MoodEntity mood = new MoodEntity();
-            mood.setId(this.moodId);
-            e.setMood(mood);
+            MoodEntity m = new MoodEntity();
+            m.setId(this.moodId);
+            e.setMood(m);
         }
-
         if (this.stateId != null) {
-            StateEntity state = new StateEntity();
-            state.setId(this.stateId);
-            e.setState(state);
+            StateEntity s = new StateEntity();
+            s.setId(this.stateId);
+            e.setState(s);
         }
-
         return e;
     }
 }

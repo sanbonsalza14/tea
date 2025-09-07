@@ -3,6 +3,9 @@ package com.project.tea.dto;
 import com.project.tea.entity.TeaEntity;
 import lombok.Data;
 
+/**
+ * Tea 기본 DTO
+ */
 @Data
 public class TeaDto {
     private Long id;
@@ -12,6 +15,7 @@ public class TeaDto {
     private String caution;
 
     public static TeaDto fromEntity(TeaEntity tea) {
+        if (tea == null) return null;
         TeaDto dto = new TeaDto();
         dto.setId(tea.getId());
         dto.setName(tea.getName());
@@ -21,13 +25,14 @@ public class TeaDto {
         return dto;
     }
 
+    /** 신규 INSERT 시 id는 null 권장 */
     public TeaEntity toEntity() {
-        TeaEntity tea = new TeaEntity();
-        tea.setId(this.id);
-        tea.setName(this.name);
-        tea.setContent(this.content);
-        tea.setEat(this.eat);
-        tea.setCaution(this.caution);
-        return tea;
+        TeaEntity e = new TeaEntity();
+        if (this.id != null) e.setId(this.id);
+        e.setName(this.name);
+        e.setContent(this.content);
+        e.setEat(this.eat);
+        e.setCaution(this.caution);
+        return e;
     }
 }

@@ -1,30 +1,27 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Mood 체크리스트</title>
+    <meta charset="UTF-8"><title>Mood CheckList</title>
+    <link rel="stylesheet" th:href="@{/css/mood-check.css}">
+    <script src="/javascript/mood-check.js" defer></script> <!-- ★ -->
 </head>
 <body>
-<h1>무드 체크리스트</h1>
-
-<!-- 에러 메시지 -->
-<div th:if="${error}" style="color:red;">
-    <p th:text="${error}"></p>
-</div>
-
-<form th:action="@{/mood/submit}" method="post">
-    <p>체크리스트를 5개 선택하세요:</p>
-
-    <div>
-        <input type="checkbox" name="moodId" value="1"> 체크 1<br>
-        <input type="checkbox" name="moodId" value="2"> 체크 2<br>
-        <input type="checkbox" name="moodId" value="3"> 체크 3<br>
-        <input type="checkbox" name="moodId" value="4"> 체크 4<br>
-        <input type="checkbox" name="moodId" value="5"> 체크 5<br>
-        <input type="checkbox" name="moodId" value="6"> 체크 6<br>
+<div class="main-photo">
+    <img th:src="@{/img/background.jpg}" alt="배경사진" class="bg">
+    <div class="photo-opacity">
+        <section class="mood-section">
+            <header class="mood-outer-header">
+                <h1>오늘 나의 기분을 선택해보세요</h1>
+                <p class="mood-outer-sub">총 <strong>5개</strong>를 선택해주세요 <span class="mood-count">(0/5)</span></p>
+            </header>
+            <div class="mood-box">
+                <form id="moodForm" class="mood-form" th:action="@{/mood/submit}" method="post">
+                    <div id="moodGrid" class="mood-grid"></div>
+                    <div class="mood-actions"><button id="moodSubmit" class="mood-submit" type="submit">선택 완료</button></div>
+                </form>
+            </div>
+        </section>
     </div>
-
-    <button type="submit">제출</button>
-</form>
+</div>
 </body>
 </html>
